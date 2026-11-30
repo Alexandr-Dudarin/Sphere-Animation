@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const [preset, name] of [['ice-twins', 'Ледяные близнецы'], ['ice-fire', 'Лёд и пламя'], ['violet-duet', 'Фиолетовый дуэт']]) {
+for (const [preset, name] of [['ice-twins', 'Ледяные близнецы'], ['violet-duet', 'Фиолетовый дуэт']]) {
   test(`binary system: ${preset} animates, pauses and fits mobile`, async ({ page }, testInfo) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -8,12 +8,17 @@ for (const [preset, name] of [['ice-twins', 'Ледяные близнецы'], 
     await page.goto('/#binary-planets');
     const section = page.locator('#binary-planets');
     const surface = section.locator('[data-binary-planet]');
+    await expect(section.getByRole('group', { name: 'Оформление двух планет' }).getByRole('button')).toHaveCount(2);
     await section.getByRole('button', { name, exact: true }).click();
     await surface.scrollIntoViewIfNeeded();
     await expect(surface).toHaveAttribute('data-binary-preset', preset);
     await expect(page.locator('#binary-separation')).toHaveValue(preset === 'ice-twins' ? '1.4' : '1.5');
     const canvas = surface.locator('canvas');
     await expect(canvas).toBeVisible();
+    await expect(page.locator('#binary-glow')).toHaveValue('1');
+    await expect(page.locator('#binary-glow')).toHaveAttribute('min', '0.7');
+    await expect(page.locator('#binary-glow')).toHaveAttribute('max', '1.3');
+    await expect(page.locator('#binary-separation')).toHaveAttribute('min', '1.25');
     const initial = await canvas.screenshot();
     await expect.poll(async () => (await canvas.screenshot()).equals(initial)).toBe(false);
     await section.getByRole('button', { name: 'Пауза', exact: true }).click();
@@ -23,6 +28,12 @@ for (const [preset, name] of [['ice-twins', 'Ледяные близнецы'], 
     const still = await canvas.screenshot();
     expect((await canvas.screenshot()).equals(still)).toBe(true);
     await testInfo.attach(`binary-${preset}-desktop`, { body: still, contentType: 'image/png' });
+    await page.locator('#binary-separation').fill('1.25');
+    for (const glow of ['0.7', '1.3']) {
+      await page.locator('#binary-glow').fill(glow);
+      await surface.scrollIntoViewIfNeeded();
+      await testInfo.attach(`binary-${preset}-compact-glow-${glow}`, { body: await canvas.screenshot(), contentType: 'image/png' });
+    }
     await page.setViewportSize({ width: 390, height: 844 });
     await surface.scrollIntoViewIfNeeded();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

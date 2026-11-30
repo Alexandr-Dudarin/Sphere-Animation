@@ -28,8 +28,8 @@ export default function BinaryPlanetVisual({ size = 620, width, height, preset =
       fallback={<div className={styles.fallback}>Для планет требуется поддержка WebGL.</div>}
       style={{ width: '100%', height: '100%', pointerEvents: 'none' }}>
       <BinaryPlanetScene size={safeSize} preset={selected.id} quality={quality} speed={safeSpeed}
-        separation={clampBinary(separation ?? selected.defaultSeparation, selected.defaultSeparation, 1.35, 1.9)} tilt={clampBinary(tilt, 68, 10, 80)}
-        glowIntensity={clampBinary(glowIntensity, 1, 0, 2)} showRing={showRing ?? showOrbits ?? true}
+        separation={clampBinary(separation ?? selected.defaultSeparation, selected.defaultSeparation, 1.25, 1.9)} tilt={clampBinary(tilt, 68, 10, 80)}
+        glowIntensity={clampBinary(glowIntensity, 1, 0.7, 1.3)} showRing={showRing ?? showOrbits ?? true}
         paused={stopped} resetKey={resetKey} />
     </Canvas>
   </div>;

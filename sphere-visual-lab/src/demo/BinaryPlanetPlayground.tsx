@@ -37,9 +37,9 @@ export default function BinaryPlanetPlayground() {
   const controls = [
     { id: 'binary-size', title: 'Размер системы', value: size, set: setSize, min: 280, max: 800, step: 10, suffix: ' px' },
     { id: 'binary-speed', title: 'Скорость движения', value: speed, set: setSpeed, min: 0, max: 2, step: 0.05, suffix: '×' },
-    { id: 'binary-separation', title: 'Расстояние между планетами', value: separation, set: setSeparation, min: 1.35, max: 1.9, step: 0.05, suffix: '' },
+    { id: 'binary-separation', title: 'Расстояние между планетами', value: separation, set: setSeparation, min: 1.25, max: 1.9, step: 0.05, suffix: '' },
     { id: 'binary-tilt', title: 'Наклон общего кольца', value: tilt, set: setTilt, min: 10, max: 80, step: 1, suffix: '°' },
-    { id: 'binary-glow', title: 'Свечение', value: glow, set: setGlow, min: 0, max: 2, step: 0.1, suffix: '' },
+    { id: 'binary-glow', title: 'Свечение', value: glow, set: setGlow, min: 0.7, max: 1.3, step: 0.1, suffix: '' },
   ];
   return <section id="binary-planets" className="binarySection" aria-labelledby="binary-title">
     <header className="pageHeader">

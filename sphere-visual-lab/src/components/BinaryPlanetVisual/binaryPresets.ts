@@ -29,13 +29,6 @@ export const binaryPlanetPresets: readonly BinaryPresetConfig[] = [
       { color: '#147db5', accent: '#b5e9f2', atmosphere: '#46cfff', radius: 0.60, bands: 0, seed: 1.4 },
       { color: '#6550aa', accent: '#d0ccf9', atmosphere: '#b2a0ff', radius: 0.58, bands: 0.15, seed: 7.3 },
     ] },
-  { id: 'ice-fire', title: 'Лёд и пламя',
-    description: 'Синяя и янтарная планеты в одном светящемся поясе. Компактная пара плавно обходит общий центр.',
-    massRatio: 0.62, eccentricity: 0.19, ringColor: '#568fe8', defaultSeparation: 1.5,
-    planets: [
-      { color: '#096f9e', accent: '#9ddfe1', atmosphere: '#42cfff', radius: 0.54, bands: 0.08, seed: 2.1 },
-      { color: '#a54c1b', accent: '#ffd295', atmosphere: '#ff9c51', radius: 0.41, bands: 0.45, seed: 5.8 },
-    ] },
   { id: 'violet-duet', title: 'Фиолетовый дуэт',
     description: 'Крупная фиолетовая планета и маленький жемчужный спутник внутри общего сиреневого кольца. Неспешное движение вокруг общего центра.',
     massRatio: 0.48, eccentricity: 0.13, ringColor: '#9472ec', defaultSeparation: 1.5,

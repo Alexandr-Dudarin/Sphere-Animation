@@ -10,11 +10,15 @@ vi.mock('@react-three/fiber', () => ({
 vi.mock('./BinaryPlanetScene', () => ({ default: (props: object) => <span data-testid="scene">{JSON.stringify(props)}</span> }));
 
 it('keeps canvas dimensions separate from the visual size and bounds invalid controls', () => {
-  render(<BinaryPlanetVisual width="100%" height={340} size={400} speed={NaN} separation={0} tilt={90} />);
+  const view = render(<BinaryPlanetVisual width="100%" height={340} size={400} speed={NaN} separation={0} tilt={90} glowIntensity={4} />);
   expect(screen.getByRole('img')).toHaveStyle({ width: '100%', height: '340px' });
   expect(JSON.parse(screen.getByTestId('scene').textContent!)).toMatchObject({
-    size: 400, speed: 0.65, separation: 1.35, tilt: 80, preset: 'ice-twins',
+    size: 400, speed: 0.65, separation: 1.25, glowIntensity: 1.3, tilt: 80, preset: 'ice-twins',
   });
+  view.rerender(<BinaryPlanetVisual glowIntensity={0.1} />);
+  expect(JSON.parse(screen.getByTestId('scene').textContent!).glowIntensity).toBe(0.7);
+  view.rerender(<BinaryPlanetVisual glowIntensity={NaN} />);
+  expect(JSON.parse(screen.getByTestId('scene').textContent!).glowIntensity).toBe(1);
 });
 
 it('stops orbit and spin together for pause, zero speed and reduced motion', () => {
@@ -51,7 +55,7 @@ it('uses the chosen preset spacing unless explicitly overridden', () => {
   expect(props().separation).toBe(1.4);
   view.rerender(<BinaryPlanetVisual preset="violet-duet" />);
   expect(props().separation).toBe(1.5);
-  view.rerender(<BinaryPlanetVisual preset="ice-fire" separation={1.7} />);
+  view.rerender(<BinaryPlanetVisual preset="violet-duet" separation={1.7} />);
   expect(props().separation).toBe(1.7);
   view.rerender(<BinaryPlanetVisual preset="ice-twins" separation={NaN} />);
   expect(props().separation).toBe(1.4);

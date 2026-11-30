@@ -1609,80 +1609,53 @@ function Ze(e, t, n, r) {
 }
 //#endregion
 //#region src/components/BinaryPlanetVisual/binaryPresets.ts
-var Qe = [
-	{
-		id: "ice-twins",
-		title: "Ледяные близнецы",
-		description: "Два крупных ледяных мира близко друг к другу внутри общего голубого кольца. Каждый вращается вокруг своей оси, а вместе они движутся вокруг центра.",
-		massRatio: .92,
-		eccentricity: .04,
-		ringColor: "#408aff",
-		defaultSeparation: 1.4,
-		planets: [{
-			color: "#147db5",
-			accent: "#b5e9f2",
-			atmosphere: "#46cfff",
-			radius: .6,
-			bands: 0,
-			seed: 1.4
-		}, {
-			color: "#6550aa",
-			accent: "#d0ccf9",
-			atmosphere: "#b2a0ff",
-			radius: .58,
-			bands: .15,
-			seed: 7.3
-		}]
-	},
-	{
-		id: "ice-fire",
-		title: "Лёд и пламя",
-		description: "Синяя и янтарная планеты в одном светящемся поясе. Компактная пара плавно обходит общий центр.",
-		massRatio: .62,
-		eccentricity: .19,
-		ringColor: "#568fe8",
-		defaultSeparation: 1.5,
-		planets: [{
-			color: "#096f9e",
-			accent: "#9ddfe1",
-			atmosphere: "#42cfff",
-			radius: .54,
-			bands: .08,
-			seed: 2.1
-		}, {
-			color: "#a54c1b",
-			accent: "#ffd295",
-			atmosphere: "#ff9c51",
-			radius: .41,
-			bands: .45,
-			seed: 5.8
-		}]
-	},
-	{
-		id: "violet-duet",
-		title: "Фиолетовый дуэт",
-		description: "Крупная фиолетовая планета и маленький жемчужный спутник внутри общего сиреневого кольца. Неспешное движение вокруг общего центра.",
-		massRatio: .48,
-		eccentricity: .13,
-		ringColor: "#9472ec",
-		defaultSeparation: 1.5,
-		planets: [{
-			color: "#493580",
-			accent: "#bf91cf",
-			atmosphere: "#ae7fff",
-			radius: .75,
-			bands: .95,
-			seed: 3.2
-		}, {
-			color: "#687d9e",
-			accent: "#e3e8f1",
-			atmosphere: "#a5d8ff",
-			radius: .28,
-			bands: .25,
-			seed: 9.1
-		}]
-	}
-];
+var Qe = [{
+	id: "ice-twins",
+	title: "Ледяные близнецы",
+	description: "Два крупных ледяных мира близко друг к другу внутри общего голубого кольца. Каждый вращается вокруг своей оси, а вместе они движутся вокруг центра.",
+	massRatio: .92,
+	eccentricity: .04,
+	ringColor: "#408aff",
+	defaultSeparation: 1.4,
+	planets: [{
+		color: "#147db5",
+		accent: "#b5e9f2",
+		atmosphere: "#46cfff",
+		radius: .6,
+		bands: 0,
+		seed: 1.4
+	}, {
+		color: "#6550aa",
+		accent: "#d0ccf9",
+		atmosphere: "#b2a0ff",
+		radius: .58,
+		bands: .15,
+		seed: 7.3
+	}]
+}, {
+	id: "violet-duet",
+	title: "Фиолетовый дуэт",
+	description: "Крупная фиолетовая планета и маленький жемчужный спутник внутри общего сиреневого кольца. Неспешное движение вокруг общего центра.",
+	massRatio: .48,
+	eccentricity: .13,
+	ringColor: "#9472ec",
+	defaultSeparation: 1.5,
+	planets: [{
+		color: "#493580",
+		accent: "#bf91cf",
+		atmosphere: "#ae7fff",
+		radius: .75,
+		bands: .95,
+		seed: 3.2
+	}, {
+		color: "#687d9e",
+		accent: "#e3e8f1",
+		atmosphere: "#a5d8ff",
+		radius: .28,
+		bands: .25,
+		seed: 9.1
+	}]
+}];
 function $e(e) {
 	return Qe.find((t) => t.id === e) ?? Qe[0];
 }
@@ -1904,9 +1877,9 @@ function lt({ size: e = 620, width: t, height: n, preset: r = "ice-twins", quali
 				preset: w.id,
 				quality: i,
 				speed: y,
-				separation: Ge(l ?? w.defaultSeparation, w.defaultSeparation, 1.35, 1.9),
+				separation: Ge(l ?? w.defaultSeparation, w.defaultSeparation, 1.25, 1.9),
 				tilt: Ge(u, 68, 10, 80),
-				glowIntensity: Ge(d, 1, 0, 2),
+				glowIntensity: Ge(d, 1, .7, 1.3),
 				showRing: f ?? p ?? !0,
 				paused: S,
 				resetKey: h
